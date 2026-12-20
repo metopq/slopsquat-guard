@@ -1,0 +1,4 @@
+Flask_Cors[async]>=4.0; python_version >= "3.10"
+huggingface-cli>=0.1.0
+reqeusts==2.31.0
+scikitlearn==1.4.0

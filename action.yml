@@ -1,0 +1,23 @@
+name: "Slopsquat Guard — AI Supply-Chain Gate"
+description: "Catch AI-hallucinated packages, typosquatting, and dependency confusion in PyPI, npm, and Cargo manifests."
+author: "Rashid (metopq)"
+branding:
+  icon: "package"
+  color: "red"
+inputs:
+  path:
+    description: "Manifest file or repository directory to scan."
+    required: false
+    default: "."
+  format:
+    description: "Output format: markdown, json, or sarif."
+    required: false
+    default: "markdown"
+runs:
+  using: "composite"
+  steps:
+    - name: Run slopsquat-guard scan
+      shell: bash
+      env:
+        PYTHONPATH: "${{ github.action_path }}"
+      run: python3 -m slopsquat_guard.cli scan "${{ inputs.path }}" --format "${{ inputs.format }}"
